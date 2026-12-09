@@ -18,7 +18,7 @@ function isDismissed(): boolean {
     if (raw === 'true' || raw === 'false') return false
     const { at, version } = JSON.parse(raw) as { at: number; version?: string }
     // Expire after 30 days or when app version changes.
-    const appVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.2.0'
+    const appVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.2.1'
     if (version && version !== appVersion) return false
     return Date.now() - at < DISMISS_TTL_DAYS * 24 * 60 * 60 * 1000
   } catch {
@@ -60,7 +60,7 @@ export function InstallPrompt() {
     setShowPrompt(false)
     setDismissed(true)
     try {
-      const appVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.2.0'
+      const appVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.2.1'
       localStorage.setItem(DISMISS_KEY, JSON.stringify({ at: Date.now(), version: appVersion }))
     } catch {
       // ignore storage errors

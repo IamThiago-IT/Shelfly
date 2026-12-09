@@ -1,6 +1,6 @@
 [package]
 name = "shelfly"
-version = "0.2.0"
+version = "0.2.1"
 description = "Shelfly - A modern PDF reader"
 authors = ["you"]
 edition = "2021"
