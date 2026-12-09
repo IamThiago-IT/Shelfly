@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from 'react'
 import { Upload, Library as LibraryIcon, ArrowUpDown } from 'lucide-react'
+import { useShallow } from 'zustand/react/shallow'
 import { useAppStore } from '../store/appStore'
 import { BookCard } from './BookCard'
 import { generateId } from '../lib/utils'
@@ -30,7 +31,7 @@ export function Library() {
   const setSortBy = useAppStore((s) => s.setSortBy)
   // Single source of truth for filtering/sorting (see appStore.getFilteredBooks).
   // Subscribes to books/searchQuery/sortBy via selector so list stays reactive.
-  const filteredBooks = useAppStore((s) => s.getFilteredBooks())
+  const filteredBooks = useAppStore(useShallow((s) => s.getFilteredBooks()))
 
   const fileInputRef = useRef<HTMLInputElement>(null)
   const searchRef = useRef<HTMLInputElement>(null)
